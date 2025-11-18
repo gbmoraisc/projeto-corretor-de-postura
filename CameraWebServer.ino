@@ -9,8 +9,8 @@
 // =======================================================
 
 // --- Credenciais de Wi-Fi ---
-const char* ssid = "moto g84";
-const char* password = "batata321";
+const char* ssid = "nome_wifi";
+const char* password = "senha_wifi";
 
 // --- Definições de Pinos para AI-THINKER ESP32-CAM ---
 #define PWDN_GPIO_NUM     32
