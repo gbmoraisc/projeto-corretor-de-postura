@@ -10,7 +10,7 @@ Este projeto é um assistente de IA em tempo real projetado para monitorar a pos
 
 ## 🎯 Objetivo Principal
 
-O objetivo é combater os problemas de saúde (dores nas costas, pescoço e ombros) causados por longas horas de trabalho em má postura. A aplicação monitora ativamente o usuário e fornece feedback instantâneo (visual e sonoro) no momento em que a postura se desvia do ideal, incentivando a correção imediata.
+O objetivo é combater os problemas de saúde causados por longas horas de trabalho em má postura. A aplicação monitora ativamente o usuário e fornece feedback instantâneo (visual e sonoro) no momento em que a postura se desvia do ideal, incentivando a correção imediata.
 
 ---
 
@@ -67,13 +67,6 @@ Você precisará da câmera ESP32 e, crucialmente, de um "shield" (placa adaptad
 
 * **O que comprar:** Procure pelo kit **"ESP32-CAM + Shield ESP32-CAM-MB"**.
 * **Por que o Shield?** A placa ESP32-CAM pura não tem uma porta USB. O shield `ESP32-CAM-MB` adiciona uma porta **Micro USB** e os botões necessários, permitindo que você a conecte diretamente ao seu PC com um cabo Micro USB comum para carregar o firmware.
-* **Onde Comprar (Sugestões de Lojas):**
-    * Mercado Livre
-    * Shopee
-    * MakerHero
-    * Usinainfo
-    * Bit Maker
-    * Outras lojas de eletrônica e robótica.
 
 ### Passo 2: Configurar o "Cérebro" (PC)
 
