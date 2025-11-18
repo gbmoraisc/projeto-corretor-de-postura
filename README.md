@@ -91,18 +91,41 @@ Você precisará da câmera ESP32 e, crucialmente, de um "shield" (placa adaptad
 
 ### Passo 3: Carregar o Firmware (Programar o "Olho")
 
-1.  Conecte sua ESP32-CAM (já encaixada no shield MB) ao seu PC usando o **cabo Micro USB**.
-2.  Abra a **Arduino IDE**.
-3.  Vá em `Arquivo` > `Exemplos` > `ESP32` > `Camera` e clique em **`CameraWebServer`**.
-4.  Uma nova janela com várias abas (ex: `app_httpd.cpp`) será aberta.
-5.  Na aba principal (`CameraWebServer.ino`), substitua **todo** o código pelo conteúdo do arquivo `CameraWebServer.ino` deste projeto (a versão v2.7+, otimizada para QVGA, brilho e estabilidade).
-6.  Verifique se suas credenciais de Wi-Fi (`ssid` e `password`) estão corretas no topo do arquivo `.ino`.
-7.  Selecione a placa correta na IDE (ex: "AI Thinker ESP32-CAM") e a porta COM correta.
-8.  Faça o **Upload** do código para sua ESP32-CAM.
+1.  **Conectar a Placa:** Conecte sua ESP32-CAM (já encaixada no shield MB) ao seu PC usando um **cabo Micro USB**.
+2.  **Instalar o Gerenciador de Placas ESP32 (Se for a 1ª vez):**
+    * Abra a Arduino IDE, vá em `Arquivo` > `Preferências`.
+    * Em "URLs Adicionais de Gerenciadores de Placas", cole o seguinte link:
+        ```
+        [https://raw.githubusercontent.com/espressif/arduino-esp32/gh-pages/package_esp32_index.json](https://raw.githubusercontent.com/espressif/arduino-esp32/gh-pages/package_esp32_index.json)
+        ```
+    * Clique em "OK".
+    * Vá em `Ferramentas` (Tools) > `Placa` (Board) > `Gerenciador de Placas` (Board Manager).
+    * Procure por "**esp32**".
+    * Encontre "esp32 by Espressif Systems" e instale a **versão 2.0.5** (versões mais novas podem ter problemas de compatibilidade com a câmera).
+3.  **Abrir o Código Correto:**
+    * Vá em `Arquivo` > `Exemplos` > `ESP32` > `Camera` e clique em **`CameraWebServer`**.
+    * Uma nova janela com várias abas (ex: `app_httpd.cpp`) será aberta.
+4.  **Colar o Firmware Otimizado:**
+    * Na aba principal (`CameraWebServer.ino`), apague todo o código e **substitua-o** pelo conteúdo do arquivo `CameraWebServer.ino` deste projeto (a versão v2.7+, otimizada para QVGA, brilho e estabilidade).
+5.  **Configurar sua Rede (Obrigatório):**
+    * Dentro do código que você acabou de colar, edite estas linhas com o nome e a senha exatos do seu Wi-Fi local:
+    ```cpp
+    // ===========================
+    // Credenciais de Wi-Fi
+    // ===========================
+    const char* ssid = "SEU_NOME_WIFI_AQUI";
+    const char* password = "SUA_SENHA_WIFI_AQUI";
+    ```
+6.  **Selecionar a Placa e Porta:**
+    * Vá em `Ferramentas` > `Placa` > `ESP32 Arduino`.
+    * Selecione **"AI Thinker ESP32-CAM"**.
+    * Vá em `Ferramentas` > `Porta` e selecione a porta COM à qual sua placa está conectada (ex: `COM4`).
+7.  **Fazer o Upload:**
+    * Clique no botão "Carregar" (a seta para a direita) na Arduino IDE.
 
 ### Passo 4: Executar a Aplicação
 
-1.  Com a ESP32-CAM ligada (conectada via USB ou a uma fonte 5V), abra o **Monitor Serial** na Arduino IDE (Baud 115200) e pressione o botão "Reset" na placa.
+1.  Com a ESP32-CAM ligada, abra o **Monitor Serial** na Arduino IDE (Baud 115200) e pressione o botão "Reset" na placa.
 2.  Anote o IP que aparecer. (ex: `O Stream (para o Python) esta em: http://192.168.0.134:81/stream`).
 3.  Abra o arquivo `config.py` no seu PC (no `C:\Código_IOT`).
 4.  Atualize a variável `ESP32_STREAM_URL` com o IP que você acabou de anotar.
@@ -118,3 +141,25 @@ Você precisará da câmera ESP32 e, crucialmente, de um "shield" (placa adaptad
 7.  **Uso:** O programa principal será iniciado e começará a monitorar sua postura e gestos em tempo real.
 
 ---
+
+## 📂 Estrutura dos ArquivosProjeto-IA-Postura/
+
+```cls
+Projeto-IA-Postura/
+├── imagens/
+│   ├── AbsoluteCinema.png
+│   ├── ThinkAboutIt.png
+│   └── NaoGrita.png
+├── calibracao.py             (Lógica de calibração automática por média)
+├── posture_analyzer.py       (Juiz de Postura - retorna "sinais")
+├── gesture_analyzer.py       (Juiz de Gestos - retorna "sinais")
+├── animation_manager.py      (Desenha os memes na tela)
+├── sound_manager.py          (Toca os alertas sonoros contínuos)
+├── posture_defines.py        (Dicionário de "Sinais" - PostureError, Gesture)
+├── config.py                 (Configurações centrais - IP, Timers)
+├── gui.py                    (A janela da aplicação - Tkinter)
+├── postura.py                (O Cérebro Central / Controlador)
+├── test_sound.py             (Script para testar os sons)
+├── requirements.txt          (Dependências do Python)
+└── README.md                 (Este arquivo)
+```
